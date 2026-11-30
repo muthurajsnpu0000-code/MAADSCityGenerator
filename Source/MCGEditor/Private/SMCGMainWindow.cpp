@@ -129,7 +129,10 @@ void SMCGMainWindow::Construct(const FArguments&)
 		]
 	];
 	RefreshWizard();
-	ShowPage(EPage::Home);
+	{	// First run (no packs yet): open straight on the cloud library so there is something to pick.
+		FMCGInstallDatabase Db; Db.Load(FMCGInstallDatabase::DefaultPath());
+		ShowPage(Db.Packs.Num() == 0 ? EPage::MyAssets : EPage::Home);
+	}
 }
 
 void SMCGMainWindow::ShowPage(EPage Page)
@@ -215,6 +218,7 @@ TSharedRef<SWidget> SMCGMainWindow::MakeTopBar()
 				]
 			]
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(90, 0, 10, 0)[MakeTopTab(LOCTEXT("THome", "Home"), Go(EPage::Home), Is(EPage::Home))]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(4, 0)[MakeTopTab(LOCTEXT("TCloud", "Cloud Library"), Go(EPage::MyAssets), Is(EPage::MyAssets))]
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(4, 0)[MakeTopTab(LOCTEXT("TAssets", "Assets"), Go(EPage::Library), Is(EPage::Library))]
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(4, 0)[MakeTopTab(Vehicle, Go(EPage::Vehicles), Is(EPage::Vehicles))]
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(4, 0)[MakeTopTab(LOCTEXT("TMod", "Modular Assembly"), Go(EPage::Browser), Is(EPage::Browser))]
@@ -781,7 +785,7 @@ TSharedRef<SWidget> SMCGMainWindow::MakeMyAssets()
 		List->AddSlot().AutoHeight()
 		[
 			SNew(STextBlock).Font(Font(11)).ColorAndOpacity(Muted).AutoWrapText(true)
-			.Text(LOCTEXT("NoPacks", "No downloadable packs installed yet. The built-in library (Bengaluru shops, street props and 15 building kits with 510 buildings) is part of the plugin and always available in the Asset Library."))
+			.Text(LOCTEXT("NoPacks", "No packs installed yet. Open the Cloud Library tab to browse and download Bengaluru kits."))
 		];
 	}
 	for (const FMCGInstalledPack& P : Db.Packs)

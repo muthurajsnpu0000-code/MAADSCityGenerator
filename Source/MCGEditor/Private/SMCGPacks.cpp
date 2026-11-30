@@ -10,8 +10,65 @@
 #include "Widgets/Notifications/SProgressBar.h"
 #include "Widgets/SBoxPanel.h"
 #include "Widgets/Text/STextBlock.h"
+#include "Widgets/Input/SSearchBox.h"
+#include "Widgets/Layout/SWrapBox.h"
+#include "Widgets/Images/SImage.h"
+#include "MCGLibrarySource.h"
+#include "ImageUtils.h"
+#include "Engine/Texture2D.h"
+#include "UObject/StrongObjectPtr.h"
+#include "HAL/FileManager.h"
+#include "Misc/Paths.h"
 
 #define LOCTEXT_NAMESPACE "MCGPacks"
+
+/** Thumbnail from the library (a PNG path relative to the library root). Cached under Saved/MCG/ThumbCache. */
+class SMCGWebImage : public SCompoundWidget
+{
+public:
+	SLATE_BEGIN_ARGS(SMCGWebImage) : _Size(96.f) {}
+	SLATE_ARGUMENT(FString, RelPath)
+	SLATE_ARGUMENT(float, Size)
+	SLATE_END_ARGS()
+
+	void Construct(const FArguments& A)
+	{
+		Brush.ImageSize = FVector2D(A._Size);
+		Brush.DrawAs = ESlateBrushDrawType::Image;
+		ChildSlot[SNew(SBox).WidthOverride(A._Size).HeightOverride(A._Size)
+			[SNew(SBorder).BorderImage(MCGStyle::Round(8)).BorderBackgroundColor(MCGStyle::Dash::ToolFill).Padding(0)
+				[SNew(SImage).Image_Lambda([this]() { return Tex.IsValid() ? &Brush : nullptr; })]]];
+		if (A._RelPath.IsEmpty()) return;
+		const FString Local = FPaths::Combine(FPaths::ProjectSavedDir(), TEXT("MCG/ThumbCache"), A._RelPath);
+		if (IFileManager::Get().FileSize(*Local) > 0) { Load(Local); return; }
+		IFileManager::Get().MakeDirectory(*FPaths::GetPath(Local), true);
+		TSharedPtr<IMCGLibrarySource> Src = IMCGLibrarySource::Create(FMCGLibraryService::LibraryLocation());
+		if (!Src) return;
+		TWeakPtr<SWidget> Weak = AsShared();
+		const FString Part = Local + TEXT(".part");
+		IFileManager::Get().Delete(*Part);
+		Transfer = Src->Download(A._RelPath, Part, 0, [](int64) {}, [Weak, Part, Local, Src](bool bOk, const FString&)
+		{
+			if (!bOk) return;
+			IFileManager::Get().Move(*Local, *Part);
+			if (TSharedPtr<SWidget> W = Weak.Pin()) StaticCastSharedPtr<SMCGWebImage>(W)->Load(Local);
+		});
+	}
+	virtual ~SMCGWebImage() override { if (Transfer.IsValid()) Transfer->Cancel(); }
+
+private:
+	void Load(const FString& File)
+	{
+		if (UTexture2D* T = FImageUtils::ImportFileAsTexture2D(File))
+		{
+			Tex.Reset(T);
+			Brush.SetResourceObject(T);
+		}
+	}
+	FSlateBrush Brush;
+	TStrongObjectPtr<UTexture2D> Tex;
+	TSharedPtr<IMCGTransfer> Transfer;
+};
 
 namespace MCGPk
 {
@@ -22,6 +79,27 @@ namespace MCGPk
 }
 using namespace MCGPk;
 
+static TSharedRef<SWidget> MakeThumbs(const TArray<FMCGCatalogAsset>& Assets, const FString& Search)
+{
+	TSharedRef<SWrapBox> Box = SNew(SWrapBox).UseAllottedSize(true).InnerSlotPadding(FVector2D(8, 8));
+	int32 Shown = 0;
+	for (const FMCGCatalogAsset& A : Assets)
+	{
+		if (!Search.IsEmpty() && !A.Name.Contains(Search) && !A.Category.Contains(Search)) continue;
+		if (++Shown > 24) break;
+		Box->AddSlot()
+		[
+			SNew(SBox).WidthOverride(110).ToolTipText(FText::FromString(A.Name + TEXT("\n") + A.Category))
+			[
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight()[SNew(SMCGWebImage).RelPath(A.ThumbnailPath).Size(110)]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0, 4, 0, 0)[SNew(STextBlock).Text(FText::FromString(A.Name)).Font(B(11)).ColorAndOpacity(DMuted)]
+			]
+		];
+	}
+	return Box;
+}
+
 void SMCGPacks::Construct(const FArguments&)
 {
 	ChildSlot
@@ -29,7 +107,13 @@ void SMCGPacks::Construct(const FArguments&)
 		SNew(SBox).Padding(FMargin(60, 34, 60, 28))
 		[
 			SNew(SVerticalBox)
-			+ SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).Text(LOCTEXT("Title", "Asset Packs")).Font(H(40)).ColorAndOpacity(DWhite)]
+			+ SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).Text(LOCTEXT("Title", "MAADS Cloud Library")).Font(H(40)).ColorAndOpacity(DWhite)]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 10, 0, 0)
+			[
+				SNew(SBox).MaxDesiredWidth(520)
+				[SNew(SSearchBox).HintText(LOCTEXT("SearchHint", "Search packs and assets (road, median, flyover...)"))
+					.OnTextChanged_Lambda([this](const FText& T) { Search = T.ToString(); Rebuild(); })]
+			]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 6, 0, 16)
 			[
 				SNew(SHorizontalBox)
@@ -70,6 +154,7 @@ void SMCGPacks::Refresh()
 		for (const FMCGCatalogPack& P : Cat.Packs)
 		{
 			TSharedPtr<FRow> R = MakeShared<FRow>(); R->Pack = P;
+			for (const FMCGCatalogAsset& A : Cat.Assets) if (A.PackId == P.Id && !A.bDeprecated) R->Assets.Add(A);
 			R->Installed = FMCGLibraryService::InstalledVersion(P.Id);
 			if (R->Installed.IsEmpty()) R->Installed = FMCGLibraryService::LocalPackVersion(P.Name);
 			Total += P.SizeBytes; Me->Rows.Add(R);
@@ -84,7 +169,19 @@ void SMCGPacks::Rebuild()
 {
 	if (!List.IsValid()) return;
 	List->ClearChildren();
-	for (int32 i = 0; i < Rows.Num(); ++i) List->AddSlot().AutoHeight().Padding(0, 0, 0, 10)[MakeRow(i)];
+	for (int32 i = 0; i < Rows.Num(); ++i) if (Matches(*Rows[i])) List->AddSlot().AutoHeight().Padding(0, 0, 0, 10)[MakeRow(i)];
+}
+
+bool SMCGPacks::Matches(const FRow& R) const
+{
+	if (Search.IsEmpty()) return true;
+	if (R.Pack.Name.Contains(Search) || R.Pack.Id.Contains(Search)) return true;
+	for (const FMCGCatalogAsset& A : R.Assets)
+	{
+		if (A.Name.Contains(Search) || A.Category.Contains(Search)) return true;
+		for (const FString& T : A.Tags) if (T.Contains(Search)) return true;
+	}
+	return false;
 }
 
 TSharedRef<SWidget> SMCGPacks::MakeRow(int32 Index)
@@ -160,6 +257,11 @@ TSharedRef<SWidget> SMCGPacks::MakeRow(int32 Index)
 					]
 				]
 			]
+		]
+		// Asset thumbnails (fetched from the library, cached locally).
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 0)
+		[
+			MakeThumbs(R->Assets, Search)
 		]
 		// Progress (only while installing or right after).
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 10, 0, 0)
