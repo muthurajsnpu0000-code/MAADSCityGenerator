@@ -1,5 +1,6 @@
 #include "SMCGAssetBrowser.h"
 #include "SMCGThumbnail.h"
+#include "SMCGWebImage.h"
 #include "MCGStyle.h"
 #include "MCGThumbnails.h"
 #include "MCGAssetRegistrySubsystem.h"
@@ -80,7 +81,15 @@ void SMCGThumbnail::Construct(const FArguments& Args)
 			]
 		]
 	];
-	if (Args._Path.IsNull()) return;
+	if (Args._Path.IsNull())
+	{
+		if (!Args._CloudPath.IsEmpty())
+		{
+			Holder->SetHAlign(HAlign_Fill); Holder->SetVAlign(VAlign_Fill);
+			Holder->SetContent(SNew(SMCGWebImage).RelPath(Args._CloudPath).Size(S));
+		}
+		return;
+	}
 
 	TWeakPtr<SMCGThumbnail> Weak = SharedThis(this);
 	const FSoftObjectPath Path = Args._Path;
@@ -425,7 +434,7 @@ TSharedRef<ITableRow> SMCGAssetBrowser::MakeTile(FMCGRecordPtr Item, const TShar
 				[
 					SNew(SBorder).BorderImage(MCGStyle::Round()).BorderBackgroundColor(MCGUI::CardHi).Padding(0)
 					[
-						SNew(SMCGThumbnail).Path(Item->ThumbnailPath).Size(152).Fallback(Item->SourceKit)
+						SNew(SMCGThumbnail).Path(Item->ThumbnailPath).Size(152).Fallback(Item->SourceKit).CloudPath(SMCGWebImage::InstalledThumb(Item->SourceKit, Item->AssetId))
 					]
 				]
 				+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Top).Padding(4)
@@ -567,7 +576,7 @@ void SMCGAssetBrowser::RebuildDetails()
 		[
 			SNew(SBorder).BorderImage(MCGStyle::Round()).BorderBackgroundColor(MCGUI::CardHi).Padding(0)
 			[
-				SNew(SMCGThumbnail).Path(R.ThumbnailPath).Size(256).Fallback(R.SourceKit)
+				SNew(SMCGThumbnail).Path(R.ThumbnailPath).Size(256).Fallback(R.SourceKit).CloudPath(SMCGWebImage::InstalledThumb(R.SourceKit, R.AssetId))
 			]
 		]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 4)

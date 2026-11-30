@@ -3,7 +3,7 @@ Usage: python mcg_export_public_library.py <src_lib> <dst_lib> <pack_id> [<pack_
 Packs are marked "published"; packs whose licence names anything other than MAADS/PolyHaven-CC0 are refused."""
 import hashlib, json, os, shutil, sys, datetime
 
-ALLOWED = {"MAADS-Original", "PolyHaven-CC0"}
+ALLOWED = {"MAADS-Original", "PolyHaven-CC0", "Sketchfab-CC-BY"}   # CC-BY: pack must ship CREDITS.md
 
 def main(src, dst, ids):
     cat = json.load(open(os.path.join(src, "MANIFEST", "catalog.json"), encoding="utf-8"))
@@ -15,6 +15,8 @@ def main(src, dst, ids):
         bad = set(p["licence"].split("+")) - ALLOWED
         if bad:
             sys.exit(f"refused {p['id']}: third-party licence {bad}")
+        if "CC-BY" in p["licence"] and not any(f == "CREDITS.md" for _, _, fs in os.walk(os.path.join(src, "PACKS", p["id"])) for f in fs):
+            sys.exit(f"refused {p['id']}: CC-BY parts but no CREDITS.md in the payload")
         p = dict(p, status="published")
         out["packs"].append(p)
         for sub in (("MANIFEST", "packs", p["id"], p["version"]), ("PACKS", p["id"], p["version"])):

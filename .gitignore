@@ -5,4 +5,7 @@ Design/
 # Assets are downloaded on demand from the MAADS library; only the plugin's own base materials ship here.
 Content/*
 !Content/Materials/
+!Content/DataAssets/
+Content/DataAssets/*
+!Content/DataAssets/Categories/
 *.part

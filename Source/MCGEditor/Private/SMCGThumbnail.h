@@ -14,6 +14,8 @@ public:
 	SLATE_ARGUMENT(FSoftObjectPath, Path)
 	SLATE_ARGUMENT(float, Size)
 	SLATE_ARGUMENT(FString, Fallback)
+	/** Library-relative PNG used when Path is empty (assets from downloaded packs). */
+	SLATE_ARGUMENT(FString, CloudPath)
 	SLATE_END_ARGS()
 
 	void Construct(const FArguments& Args);

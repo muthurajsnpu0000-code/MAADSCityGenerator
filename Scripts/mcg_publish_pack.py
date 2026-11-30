@@ -1,4 +1,4 @@
-"""Publisher: copy a built pack (content plugin) into the MAADS library and write its manifests.
+﻿"""Publisher: copy a built pack (content plugin) into the MAADS library and write its manifests.
 
 Library layout (the one download source; a local folder today, the same tree on a web host later):
   <lib>/MANIFEST/catalog.json (+ .sha256)            every published pack and asset
@@ -44,7 +44,7 @@ def main(spec_path, publish):
                 files.append({"path": rel, "size": size, "sha256": sha256(dst)})
         files.sort(key=lambda f: f["path"])
         payloads[key] = {"mount": spec.get("mount", ""), "files": files}
-    pieces = json.load(open(spec["pieces"], encoding="utf-8"))["pieces"]
+    pieces = json.load(open(spec["pieces"], encoding="utf-8-sig"))["pieces"]
     if spec.get("thumbs"):   # catalogue thumbnails, fetched on their own (not part of the payload)
         tdir = os.path.join(lib, "PACKS", pid, ver, "thumbnails"); os.makedirs(tdir, exist_ok=True)
         for p in pieces:
@@ -65,7 +65,7 @@ def main(spec_path, publish):
         "id": pid, "version": ver, "min_mcg": pack["min_mcg"], "status": status, "name": spec["name"], "city": spec.get("city", ""),
         "categories": spec.get("categories", []), "licence": spec["licence_id"], "manifest": man_rel, "size_bytes": total}]
     cat["assets"] = [a for a in cat["assets"] if a.get("pack") != pid] + [{
-        "id": p["id"], "pack": pid, "name": p["name"].replace("BLR_", "").replace("_", " "), "type": "STREET_PROP",
+        "id": p["id"], "pack": pid, "name": p.get("display", p["name"].replace("BLR_", "").replace("_", " ")), "type": p.get("type", "STREET_PROP"),
         "category": spec.get("category_map", {}).get(p["category"], p["category"]), "city": spec.get("city", ""),
         "tags": ["Bengaluru", p["category"]], "dimensions_cm": p["size_cm"], "version": 1,
         "thumbnail": f"PACKS/{pid}/{ver}/thumbnails/{p['id']}.png"} for p in pieces]

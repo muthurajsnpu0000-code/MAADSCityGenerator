@@ -1,0 +1,24 @@
+﻿{
+    "id":  "maads.blr.bcb",
+    "licence_id":  "MAADS-Original+PolyHaven-CC0",
+    "payloads":  {
+                     "ue5.8":  "C:/MCGPackBuild/Plugins/MCGPack_BlrBCB"
+                 },
+    "min_mcg":  "0.1.0",
+    "pieces":  "D:\\Project_S_Main\\Blender\\MOdular_KIt\\Export\\MCGPack_BlrBCB\\pieces.json",
+    "name":  "Bengaluru BCB Buildings - 15 modular kits, 510 buildings",
+    "mount":  "/MCGPack_BlrBCB",
+    "version":  "1.0.0",
+    "changelog":  "First release: BCB01-15 kits and the assembled building variations.",
+    "categories":  [
+                       "BLD-RES",
+                       "BLD-COM",
+                       "BLD-CORP",
+                       "BLD-IND",
+                       "BLD-PUB"
+                   ],
+    "city":  "Bengaluru",
+    "library":  "D:/MAADS_Library",
+    "thumbs":  "D:\\Project_S_Main\\Blender\\MOdular_KIt\\Export\\MCGPack_BlrBCB\\thumbs",
+    "redistributable":  true
+}

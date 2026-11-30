@@ -1,0 +1,20 @@
+﻿{
+    "id":  "maads.blr.vehicles",
+    "licence_id":  "Sketchfab-CC-BY",
+    "payloads":  {
+                     "ue5.8":  "C:/MCGPackBuild/Plugins/MCGPack_BlrVehicles"
+                 },
+    "min_mcg":  "0.1.0",
+    "pieces":  "D:\\Project_S_Main\\Plugin_Vehicles\\Export\\MCGPack_BlrVehicles\\pieces.json",
+    "name":  "Bengaluru Vehicles - rigged cars (CC-BY)",
+    "mount":  "/MCGPack_BlrVehicles",
+    "version":  "1.0.0",
+    "changelog":  "First release: Baleno, Scorpio-N, Tiago on the MCG car rig. Credits in CREDITS.md.",
+    "categories":  [
+                       "VEHICLE-CAR"
+                   ],
+    "city":  "Bengaluru",
+    "library":  "D:/MAADS_Library",
+    "thumbs":  "D:\\Project_S_Main\\Plugin_Vehicles\\Export\\MCGPack_BlrVehicles\\thumbs",
+    "redistributable":  true
+}
