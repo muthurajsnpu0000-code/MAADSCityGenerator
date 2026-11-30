@@ -1,0 +1,22 @@
+{
+    "id":  "maads.blr.flyover",
+    "version":  "1.0.0",
+    "name":  "Bengaluru Flyover - piers, spans, curves, ramps",
+    "city":  "Bengaluru",
+    "library":  "D:/MAADS_Library",
+    "mount":  "/MCGPack_BlrFlyover",
+    "min_mcg":  "0.1.0",
+    "licence_id":  "MAADS-Original+PolyHaven-CC0",
+    "redistributable":  true,
+    "licence_text":  "MAADS original models; Poly Haven CC0 textures",
+    "root_category":  "STREET",
+    "export":  "D:/Project_S_Main/Blender/MOdular_KIt/Export/MCGPack_BlrFlyover",
+    "kits":  "KIT_Flyover",
+    "prefix":  "MCG-BLR-FL",
+    "pieces":  "D:/Project_S_Main/Blender/MOdular_KIt/Export/MCGPack_BlrFlyover/pieces.json",
+    "thumbs":  "D:/Project_S_Main/Blender/MOdular_KIt/Export/MCGPack_BlrFlyover/thumbs",
+    "payloads":  {
+                     "ue5.8":  "C:/MrRockstar/Unreal_Engine_Projects/SAMAYA/Plugins/MCGPack_BlrFlyover"
+                 },
+    "changelog":  "First release."
+}

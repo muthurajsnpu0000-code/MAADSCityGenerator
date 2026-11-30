@@ -1,0 +1,19 @@
+{
+    "id":  "maads.polyhaven",
+    "version":  "1.0.0",
+    "name":  "Poly Haven Materials (1K) - every free Poly Haven texture",
+    "city":  "",
+    "library":  "D:/MAADS_Library",
+    "mount":  "/MCGPack_PolyHaven",
+    "min_mcg":  "0.1.0",
+    "licence_id":  "PolyHaven-CC0",
+    "redistributable":  true,
+    "licence_text":  "Textures by Poly Haven (polyhaven.com), CC0 public domain",
+    "export":  "D:/Project_S_Main/PolyHaven_1k",
+    "pieces":  "D:/Project_S_Main/PolyHaven_1k/pieces.json",
+    "category_map":  {},
+    "payloads":  {
+                     "ue5.8":  "C:/MrRockstar/Unreal_Engine_Projects/SAMAYA/Plugins/MCGPack_PolyHaven"
+                 },
+    "changelog":  "First release: all Poly Haven textures at 1K as ready materials."
+}

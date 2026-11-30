@@ -1,0 +1,8 @@
+Binaries/
+Intermediate/
+Saved/
+Design/
+# Assets are downloaded on demand from the MAADS library; only the plugin's own base materials ship here.
+Content/*
+!Content/Materials/
+*.part

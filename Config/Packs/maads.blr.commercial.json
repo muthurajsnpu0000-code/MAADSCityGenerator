@@ -1,0 +1,22 @@
+﻿{
+    "id":  "maads.blr.commercial",
+    "version":  "1.0.0",
+    "name":  "Bengaluru Modern Retail, Malls \u0026 Offices",
+    "city":  "Bengaluru",
+    "library":  "D:/MAADS_Library",
+    "mount":  "/MCGPack_BlrCommercial",
+    "min_mcg":  "0.1.0",
+    "licence_id":  "MAADS-Original+PolyHaven-CC0+Sketchfab-CC-BY",
+    "redistributable":  true,
+    "licence_text":  "MAADS original models; Poly Haven CC0 textures; Sketchfab CC-BY parts (see CREDITS.md)",
+    "root_category":  "COMMERCIAL",
+    "export":  "D:/Project_S_Main/Blender/MOdular_KIt/Export/MCGPack_BlrCommercial",
+    "kits":  "KIT_Board03",
+    "prefix":  "MCG-BLR-CM",
+    "pieces":  "D:/Project_S_Main/Blender/MOdular_KIt/Export/MCGPack_BlrCommercial/pieces.json",
+    "thumbs":  "D:/Project_S_Main/Blender/MOdular_KIt/Export/MCGPack_BlrCommercial/thumbs",
+    "payloads":  {
+                     "ue5.8":  "C:/MrRockstar/Unreal_Engine_Projects/SAMAYA/Plugins/MCGPack_BlrCommercial"
+                 },
+    "changelog":  "First release."
+}

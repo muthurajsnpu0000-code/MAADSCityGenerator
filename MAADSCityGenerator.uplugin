@@ -1,0 +1,22 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1.0",
+	"FriendlyName": "MAADS City Generator",
+	"Description": "Standalone, offline Indian city generator: data-driven building and asset library (Milestone 1: Asset Registry).",
+	"Category": "World Building",
+	"CreatedBy": "MAADS",
+	"EngineVersion": "5.8.0",
+	"CanContainContent": true,
+	"Installed": false,
+	"Plugins": [
+		{ "Name": "ProceduralMeshComponent", "Enabled": true }
+	],
+	"Modules": [
+		{ "Name": "MCGCore", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "MCGAssets", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "MCGBlockout", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "MCGVehicles", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "MCGEditor", "Type": "Editor", "LoadingPhase": "PostEngineInit" }
+	]
+}

@@ -1,0 +1,22 @@
+﻿{
+    "id":  "maads.blr.neighbourhood",
+    "version":  "1.0.0",
+    "name":  "Bengaluru Neighbourhood \u0026 Commercial Library",
+    "city":  "Bengaluru",
+    "library":  "D:/MAADS_Library",
+    "mount":  "/MCGPack_BlrNeighbourhood",
+    "min_mcg":  "0.1.0",
+    "licence_id":  "MAADS-Original+PolyHaven-CC0+Sketchfab-CC-BY",
+    "redistributable":  true,
+    "licence_text":  "MAADS original models; Poly Haven CC0 textures; Sketchfab CC-BY parts (see CREDITS.md)",
+    "root_category":  "NEIGHBOURHOOD",
+    "export":  "D:/Project_S_Main/Blender/MOdular_KIt/Export/MCGPack_BlrNeighbourhood",
+    "kits":  "KIT_Board04,KIT_BoardP2",
+    "prefix":  "MCG-BLR-NB",
+    "pieces":  "D:/Project_S_Main/Blender/MOdular_KIt/Export/MCGPack_BlrNeighbourhood/pieces.json",
+    "thumbs":  "D:/Project_S_Main/Blender/MOdular_KIt/Export/MCGPack_BlrNeighbourhood/thumbs",
+    "payloads":  {
+                     "ue5.8":  "C:/MrRockstar/Unreal_Engine_Projects/SAMAYA/Plugins/MCGPack_BlrNeighbourhood"
+                 },
+    "changelog":  "First release."
+}

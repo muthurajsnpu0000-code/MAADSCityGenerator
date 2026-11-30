@@ -1,0 +1,17 @@
+﻿{
+  "id": "maads.blr.street",
+  "version": "1.0.0",
+  "name": "Bengaluru Street - Roads, Medians, Footpaths",
+  "city": "Bengaluru",
+  "library": "D:/MAADS_Library",
+  "mount": "/MCGPack_BlrStreet",
+  "min_mcg": "0.1.0",
+  "licence_id": "MAADS-Original+PolyHaven-CC0",
+  "redistributable": true,
+  "categories": ["STREET-ROAD", "STREET-MEDIAN", "STREET-FOOTPATH"],
+  "category_map": {"ROAD-MODULE": "STREET-ROAD", "ROAD-MEDIAN": "STREET-MEDIAN", "ROAD-FOOTPATH": "STREET-FOOTPATH"},
+  "pieces": "D:/Project_S_Main/Blender/MOdular_KIt/Export/BlrStreet/pieces.json",
+  "payloads": {"ue5.8": "C:/MrRockstar/Unreal_Engine_Projects/SAMAYA/Plugins/MCGPack_BlrStreet"},
+  "changelog": "First release: concrete roads (2/3 lane, damaged), tall median kerb, median with MS railing, railing, low kerb, paver footpaths."
+}
+

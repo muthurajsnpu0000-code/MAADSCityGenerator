@@ -1,0 +1,22 @@
+﻿{
+    "id":  "maads.blr.modular",
+    "version":  "1.0.0",
+    "name":  "Bengaluru Modular Components - structure, facades, openings, decals",
+    "city":  "Bengaluru",
+    "library":  "D:/MAADS_Library",
+    "mount":  "/MCGPack_BlrModular",
+    "min_mcg":  "0.1.0",
+    "licence_id":  "MAADS-Original+PolyHaven-CC0+Sketchfab-CC-BY",
+    "redistributable":  true,
+    "licence_text":  "MAADS original models; Poly Haven CC0 textures; Sketchfab CC-BY parts (see CREDITS.md)",
+    "root_category":  "MODULAR",
+    "export":  "D:/Project_S_Main/Blender/MOdular_KIt/Export/MCGPack_BlrModular",
+    "kits":  "KIT_Modular05,KIT_Modular05b,KIT_Decals05,KIT_WaterTank",
+    "prefix":  "MCG-BLR-MOD",
+    "pieces":  "D:/Project_S_Main/Blender/MOdular_KIt/Export/MCGPack_BlrModular/pieces.json",
+    "thumbs":  "D:/Project_S_Main/Blender/MOdular_KIt/Export/MCGPack_BlrModular/thumbs",
+    "payloads":  {
+                     "ue5.8":  "C:/MrRockstar/Unreal_Engine_Projects/SAMAYA/Plugins/MCGPack_BlrModular"
+                 },
+    "changelog":  "First release."
+}

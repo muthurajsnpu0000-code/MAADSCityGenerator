@@ -1,0 +1,22 @@
+﻿{
+    "id":  "maads.blr.shops",
+    "version":  "1.0.0",
+    "name":  "Bengaluru Shops - shopfronts, darshinis, traditional shops",
+    "city":  "Bengaluru",
+    "library":  "D:/MAADS_Library",
+    "mount":  "/MCGPack_BlrShops",
+    "min_mcg":  "0.1.0",
+    "licence_id":  "MAADS-Original+PolyHaven-CC0+Sketchfab-CC-BY",
+    "redistributable":  true,
+    "licence_text":  "MAADS original models; Poly Haven CC0 textures; Sketchfab CC-BY parts (see CREDITS.md)",
+    "root_category":  "SHOP",
+    "export":  "D:/Project_S_Main/Blender/MOdular_KIt/Export/MCGPack_BlrShops",
+    "kits":  "KIT_Shopfront,KIT_Board02",
+    "prefix":  "MCG-BLR-SH",
+    "pieces":  "D:/Project_S_Main/Blender/MOdular_KIt/Export/MCGPack_BlrShops/pieces.json",
+    "thumbs":  "D:/Project_S_Main/Blender/MOdular_KIt/Export/MCGPack_BlrShops/thumbs",
+    "payloads":  {
+                     "ue5.8":  "C:/MrRockstar/Unreal_Engine_Projects/SAMAYA/Plugins/MCGPack_BlrShops"
+                 },
+    "changelog":  "First release."
+}
