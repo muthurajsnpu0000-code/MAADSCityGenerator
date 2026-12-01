@@ -3,6 +3,8 @@
 Editor plugin for building Indian (Bengaluru) streets, buildings and traffic. The plugin is small: it ships code and UI only.
 Buildings, kits and vehicles live in the free **MAADS Cloud Library** and download on demand inside Unreal, like BlenderKit.
 
+![MAADS City Generator home screen](Docs/images/home.jpg)
+
 - [Install](#install)
 - [How to use](#how-to-use)
 - [Console commands](#console-commands)
@@ -40,6 +42,8 @@ Installed packs are kept; installing a pack again fetches only files that change
    as a content plugin under `Plugins/MAADS/MCGPack_*`.
 4. Restart Unreal if asked, so the new pack's content mounts.
 
+![Cloud Library: packs with thumbnails, size, licence and install state](Docs/images/cloud-library.jpg)
+
 Available packs:
 
 | Pack id | Contents |
@@ -56,9 +60,12 @@ Available packs:
 
 ### 2. Place buildings and props (Assets)
 1. Open the **Assets** tab.
-2. Filter by **Buildings / Components / Street Props**, by floors (G – G+1 … G+10+), by pack, or search.
-3. Select a tile to see its size and floors, then click **Place in Level** (it lands in front of the camera).
-   Favourites and **Recently Placed** are under *My Library*.
+2. Switch between **Buildings** and **Components**, filter by category and floors (G – G+1 … G+10+), or search.
+3. Select a tile to preview it in 3D (orbit, pan, zoom, Front/Back/Left/Right/Top/ISO) and see its size, floors, pack and licence.
+4. **Double-click the tile** to place it in the level, or click **Add to Project**. **Paint Colour** recolours the selected
+   building in the level; **Favourite** keeps it in your list.
+
+![Assets: building library, 3D preview and details](Docs/images/assets.jpg)
 
 ### 3. Build your own building (Modular Assembly)
 Needs the `maads.blr.modular` pack.
@@ -68,6 +75,8 @@ Needs the `maads.blr.modular` pack.
    go on the selected floor, water tanks on the roof). Choose **Roof**, **Stair Room**, **Water Tank**.
 4. Pick a variant (**Standard / Premium / Bengaluru Classic**), optionally **Array copies**.
 5. Click **Build / Update in Level**: the building is one instanced actor. Use **Save Preset** to reuse it.
+
+![Modular Assembly: component library, floor setup, roof and paint](Docs/images/modular-assembly.jpg)
 
 ### 4. Cars and bikes (Vehicle Studio)
 Needs the `maads.blr.vehicles` pack.
@@ -80,6 +89,9 @@ Needs the `maads.blr.vehicles` pack.
    Set **Speed km/h** for auto-drive, or keyframe **Distance** in Sequencer for shots. Wheels spin and steer from the path,
    the body pitches and rolls with the ground, and **Door Open FL/FR/RL/RR**, paint and plate are keyable.
    Bikes (Royal Enfield) use the same rig: one wheel per axle, and they lean into turns.
+
+![Vehicle Studio with a car: garage preview, livery, doors, drive and place](Docs/images/vehicle-studio-car.jpg)
+![Vehicle Studio with the Royal Enfield Classic 350 (two-wheeler rig)](Docs/images/vehicle-studio-bike.jpg)
 
 ### 5. City from real map data (optional)
 `MCG.City.FetchOSM <lat> <lon> <radius_m>` downloads OpenStreetMap roads and buildings around a point and builds a blockout;
