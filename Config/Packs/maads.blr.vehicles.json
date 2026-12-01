@@ -6,12 +6,13 @@
                  },
     "min_mcg":  "0.1.0",
     "pieces":  "D:\\Project_S_Main\\Plugin_Vehicles\\Export\\MCGPack_BlrVehicles\\pieces.json",
-    "name":  "Bengaluru Vehicles - rigged cars (CC-BY)",
+    "name":  "Bengaluru Vehicles - rigged cars and bikes (CC-BY)",
     "mount":  "/MCGPack_BlrVehicles",
-    "version":  "1.0.0",
-    "changelog":  "First release: Baleno, Scorpio-N, Tiago on the MCG car rig. Credits in CREDITS.md.",
+    "version":  "1.1.0",
+    "changelog":  "1.1.0: adds Wagon R, Ertiga, Swift Dzire and Royal Enfield Classic 350 (two-wheeler rig). 1.0.0: Baleno, Scorpio-N, Tiago. Credits in CREDITS.md.",
     "categories":  [
-                       "VEHICLE-CAR"
+                       "VEHICLE-CAR",
+                       "VEHICLE-BIKE"
                    ],
     "city":  "Bengaluru",
     "library":  "D:/MAADS_Library",

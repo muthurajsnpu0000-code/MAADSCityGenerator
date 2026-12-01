@@ -28,7 +28,7 @@ REAL_LENGTH = {"Baleno2022": 399, "CelerioGl2024": 370, "Swift12Glx2022": 384, "
     "VitaraHybrid14Eu2024": 418, "Creta2023": 433, "I20NLine2022": 400, "Ioniq5N2025": 472, "Ioniq62025": 486, "Carens": 454,
     "Ev9GtLine2024": 502, "K4Hatchback2025": 444, "Seltos2022": 432, "Sonet": 400, "FocusSt2022": 439, "Fusion2010": 484,
     "KugaPhevStLine2022": 461, "TaurusSho2010": 515, "OctaviaPro2021": 469, "Rapid2020": 441, "ScorpioN2022": 466,
-    "CoupeS65": 503, "SportsM2": 458}
+    "CoupeS65": 503, "SportsM2": 458, "WagonR2013": 360, "Ertiga2022": 440, "SwiftDzire2022": 400, "Classic350": 214}
 mel = unreal.MaterialEditingLibrary
 FLAT = eal.load_asset("/MAADSCityGenerator/Materials/M_MCG_Flat"); UVT = eal.load_asset("/MAADSCityGenerator/Materials/M_MCG_UVTex")
 GLASS = eal.load_asset("/MAADSCityGenerator/Materials/M_MCG_Glass")
@@ -66,9 +66,10 @@ def assign(mesh, mats, folder, texdir):
             mesh.set_material(i, make_mi(re.sub(r"[^A-Za-z0-9_]", "_", hit[0])[:48], hit[1], folder, texdir))
     eal.save_asset(mesh.get_path_name().split(".")[0])
 
+ONLY = [c for c in os.environ.get("MCG_CARS", "").split(",") if c]   # e.g. "WagonR2013,Classic350"; empty = all
 for car in sorted(os.listdir(SRC)):
     d = os.path.join(SRC, car); j = os.path.join(d, car + ".json")
-    if not os.path.isfile(j):
+    if not os.path.isfile(j) or (ONLY and car not in ONLY):
         continue
     info = json.load(open(j))
     folder = f"/Game/MCG_Vehicles/{car}"
@@ -102,6 +103,7 @@ for car in sorted(os.listdir(SRC)):
             dm = import_mesh(fbx, folder); assign(dm, info.get("materials", {}), folder, os.path.join(d, "textures"))
             cdo.set_editor_property(f"door_mesh_{k.lower()}", dm); cdo.set_editor_property(f"hinge_{k.lower()}", unreal.Vector(x, -y, z))
     cdo.set_editor_property("paint_materials", info.get("paint_materials", []))
+    if info.get("two_wheeler"): cdo.set_editor_property("show_plates", False)   # plate finder is for car bumpers
     if car in REAL_LENGTH: cdo.set_editor_property("model_scale", round(REAL_LENGTH[car] / info["size_cm"][0], 3))
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     eal.save_asset(bp_path)

@@ -166,7 +166,11 @@ void AMCGCineCar::UpdateRig(float Dt)
 	for (float& G : Gz) G = FMath::Clamp(G, Avg - SuspensionTravel * 4.f, Avg + SuspensionTravel * 4.f);
 	const float WB = FMath::Max(50.f, (HubFL.X - HubRL.X) * K), Track = FMath::Max(50.f, (HubFL.Y - HubFR.Y) * K);
 	const float Pitch = FMath::RadiansToDegrees(FMath::Atan2(((Gz[2] + Gz[3]) - (Gz[0] + Gz[1])) * 0.5f, WB));
-	const float Roll = FMath::RadiansToDegrees(FMath::Atan2(((Gz[0] + Gz[2]) - (Gz[1] + Gz[3])) * 0.5f, Track)) + Curv * BodyRollAmount * 0.1f;
+	// Two-wheeler (bike): left and right hubs coincide. Only one wheel per axle shows, and the bike leans INTO corners.
+	const bool bTwoWheeler = FMath::Abs(HubFL.Y - HubFR.Y) < 1.f && FMath::Abs(HubRL.Y - HubRR.Y) < 1.f;
+	WheelFR->SetVisibility(!bTwoWheeler); WheelRR->SetVisibility(!bTwoWheeler);
+	const float Roll = bTwoWheeler ? FMath::Clamp(-Curv * 2.5f, -35.f, 35.f)
+		: FMath::RadiansToDegrees(FMath::Atan2(((Gz[0] + Gz[2]) - (Gz[1] + Gz[3])) * 0.5f, Track)) + Curv * BodyRollAmount * 0.1f;
 	const float LocalAvg = Avg - Base.GetLocation().Z;
 	BodyPivot->SetRelativeLocationAndRotation(FVector(0, 0, LocalAvg), FRotator(Pitch, 0, Roll) + BodyOffset);
 
