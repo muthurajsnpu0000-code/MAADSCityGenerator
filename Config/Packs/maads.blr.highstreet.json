@@ -1,0 +1,19 @@
+{
+    "id": "maads.blr.highstreet",
+    "version": "1.0.0",
+    "name": "Bengaluru High Street - shops, malls, gyms",
+    "city": "Bengaluru",
+    "library": "D:/MAADS_Library",
+    "mount": "/MCGPack_BlrHighStreet",
+    "min_mcg": "0.1.0",
+    "licence_id": "MAADS-Original+PolyHaven-CC0",
+    "redistributable": true,
+    "licence_text": "MAADS original models; CC0 props and textures",
+    "root_category": "STREET",
+    "pieces": "C:/Users/muthu/Documents/BlenderAI/blr_commercial/export_public/pieces.json",
+    "thumbs": "C:/Users/muthu/Documents/BlenderAI/blr_commercial/export_public/thumbs_named",
+    "payloads": {
+        "ue5.8": "C:/MrRockstar/Unreal_Engine_Projects/SAMAYA/Plugins/MCGPack_BlrHighStreet"
+    },
+    "changelog": "First release."
+}
